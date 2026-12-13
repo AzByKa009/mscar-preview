@@ -30,22 +30,27 @@ dialog{max-width:min(94vw,540px);width:100%;max-height:92dvh;border:0;border-rad
 @media(max-width:720px){header,section,footer{padding-inline:5%}.brand{font-size:24px;gap:6px}.brand i{height:18px;width:7px;box-shadow:9px 0 #ff4038,18px 0 #ff4038;margin-right:20px}.social{margin-right:12px;gap:5px}.social a{font-size:12px;padding:8px}.social svg{display:none}.hero{background:linear-gradient(#101113 0%,transparent 35%) bottom/100% 75vw no-repeat,url(hero.png) right bottom/171% auto no-repeat,#101113;height:auto;padding-block:32px 68vw;justify-content:start}h1{font-size:11.5vw;margin:20px 0 16px}.hero p{max-width:370px;font-size:16px}.hero .actions{margin-top:22px;gap:10px}.hero .btn{padding:0 16px;min-height:49px}.eye{font-size:10px}.routes{grid-template-columns:repeat(3,1fr);row-gap:20px;padding-block:22px}.route:nth-child(4){border:none}.route b{font-size:15px}.route small{font-size:13px}.route{text-align:center}.head{margin-bottom:20px}.filters button{font-size:13px;padding:8px 12px}.grid{grid-template-columns:1fr;gap:20px}section:not(.hero,.routes){padding-block:44px}.info{padding:20px}.steps img{height:220px}summary{font-size:18px}dialog{padding:20px}.social a:first-child{border:0}.legal{line-height:1.8}}
 @media(max-width:370px){.hero .btn{padding:0 10px;font-size:13px}.social{margin-right:7px}.social a{padding:6px}.brand{font-size:21px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-</style></head>
 
+.tools{display:flex;align-items:center;gap:12px;margin-bottom:24px}.tools input,.tools select{width:24%;background:white;border:1px solid #ddd;margin:0}.tools input{width:36%}#reset{margin-left:8px;font-size:14px;text-decoration:underline;text-underline-offset:4px}#count{margin-left:auto;color:#62666b;font-size:14px}.included{display:block;color:#62666b;font-size:14px;margin-top:3px}.shots{position:absolute;bottom:12px;right:12px;z-index:1;background:#111b;color:white;padding:5px 10px;border-radius:6px;font-size:13px}.cost{padding:14px 0}.cost summary{font-size:16px}.cost p{display:flex;justify-content:space-between;font-size:14px;gap:12px}.cost b{font-weight:500}.photo{touch-action:pan-y}.card:hover{transform:none;box-shadow:none}.card:hover img{transform:none}.card,.pic img{transition:none}#empty .btn{margin-top:16px}#empty{padding:24px;background:white;border-radius:12px}
+@media(prefers-reduced-motion:no-preference){.cost[open] div,#summary{animation:unfold .2s ease-out}@keyframes unfold{from{opacity:0;transform:translateY(-6px)}}}
+@media(max-width:930px){.hero .btn{font-size:13px;gap:5px;padding-inline:10px}}
+@media(max-width:720px){.tools{display:grid;grid-template-columns:1.15fr 1fr;gap:10px}.tools input,.tools select{width:100%;min-width:0;padding:12px 8px;font-size:16px}.tools input::placeholder{font-size:14px}#reset{margin:0;text-align:left}.hero .btn{font-size:14px;padding-inline:14px}.hero p{max-width:350px}.filters{gap:4px}.filters button{padding:8px 11px}.photo{height:26vh}.info{padding:16px}.head{gap:16px}}
+@media(max-width:360px){.hero .btn{padding-inline:10px;font-size:13px}.tools{grid-template-columns:1fr 1fr}.tools input{grid-column:span 2}#count{display:none}}
+</style></head>
 <body id="top"><header><a class="brand" href="#top"><i></i>MsCar</a>
 <nav id="nav"><a href="#cars">Каталог</a><a href="#routes">Сроки доставки</a><a href="#process">Как работаем</a><a href="#contacts">Контакты</a></nav>
 <div class="social"><a href="https://t.me/MsCar2"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 11 21 3q2-1 1 3l-3 15q-.3 1-2 0l-7-5 8-9-10 8-6-2q-2-1 0-2"/></svg>Telegram</a><a href="https://max.ru/channel_MsCar">MAX ↗</a></div>
 <button class="menu" aria-label="Меню" aria-expanded="false" onclick="toggleMenu()">☰</button></header>
 <main><section class="hero"><div class="eye">Подбор и доставка под ключ</div><h1>Автомобили<br>из-за рубежа<em>.</em></h1>
-<p>Подберём авто под ваш бюджет, проверим его перед покупкой и доставим в ваш город.</p>
-<div class="actions"><button class="btn" onclick="requestCar()">Получить расчёт <span class="arr">↗</span></button><a class="btn outline" href="#cars">В каталог <span class="arr">↓</span></a></div></section>
+<p>Везём машины из Китая, Кореи, Японии, США, Грузии и Киргизии. Рассчитаем цену до вашего города.</p>
+<div class="actions"><button class="btn" onclick="requestCar()">Узнать цену <span class="arr">↗</span></button><a class="btn outline" href="#cars">В каталог <span class="arr">↓</span></a></div></section>
 <section class="routes" id="routes" aria-label="Ориентировочные сроки доставки по странам"></section>
-<section id="cars"><div class="head"><h2>Каталог автомобилей</h2><div class="filters"></div></div><div class="grid"></div>
+<section id="cars"><div class="head"><h2>Каталог автомобилей</h2><div class="filters"></div></div><div class="tools"><input type="search" id="find" aria-label="Марка или модель" placeholder="Марка или модель" oninput="render()"><select id="budget" aria-label="Максимальная цена" onchange="render()"><option value="0">Любая цена</option><option value="2000000">До 2 млн ₽</option><option value="3000000">До 3 млн ₽</option><option value="4000000">До 4 млн ₽</option><option value="5000000">До 5 млн ₽</option></select><button id="reset" onclick="resetCars()">Сбросить</button><span id="count" aria-live="polite"></span></div><div class="grid"></div><div id="empty" hidden><h3>Нет подходящих машин</h3><p>Попробуйте другой бюджет или запросите подбор.</p><button class="btn" onclick="requestCar();$('#custom input').value=$('#find').value">Запросить подбор ↗</button></div>
 <p class="muted note">Цены и сроки ориентировочные. Стоимость доставки из Москвы или Владивостока в ваш город рассчитаем отдельно.</p></section>
 <section id="process" class="steps dark"><img loading="lazy" src="ship.webp" alt="Судно для перевозки автомобилей в порту"><div><h2>Как привезём авто</h2>
-<div class="step"><em>01</em><div><h3>Подбор и расчёт</h3><p>Назовите модель, бюджет и город. Предложим варианты и посчитаем стоимость с доставкой.</p></div></div>
-<div class="step"><em>02</em><div><h3>Проверка и покупка</h3><p>Проверим состояние автомобиля и документы. Согласуем с вами конкретную машину и условия покупки.</p></div></div>
-<div class="step"><em>03</em><div><h3>Оформление и доставка</h3><p>Организуем перевозку, таможенное оформление в России и передачу автомобиля в вашем городе.</p></div></div>
+<div class="step"><em>01</em><div><h3>Выбор машины</h3><p>Напишите, сколько готовы потратить и куда привезти машину. Подберём варианты с учётом доставки.</p></div></div>
+<div class="step"><em>02</em><div><h3>Проверка и покупка</h3><p>До покупки проверим документы и состояние машины. Вы решите, подходит ли вам этот вариант.</p></div></div>
+<div class="step"><em>03</em><div><h3>Оформление и доставка</h3><p>Оформим машину на таможне и согласуем с вами, где и когда её передать.</p></div></div>
 <div class="actions"><button class="btn" onclick="requestCar()">Подобрать авто <span class="arr">↗</span></button></div></div></section>
 <section><h2>Частые вопросы</h2>
 <details><summary>Что входит в цену под ключ?</summary><p>В примерах учтены покупка автомобиля, таможенное оформление и доставка до указанного города. Для другого города запросите расчёт по вашему маршруту.</p></details>
@@ -53,9 +58,9 @@ dialog{max-width:min(94vw,540px);width:100%;max-height:92dvh;border:0;border-rad
 <details><summary>Можно купить в кредит или с НДС?</summary><p>Для части автомобилей доступны кредит и продажа с НДС. Условия и итоговую стоимость уточните у Дмитрия до покупки.</p></details>
 <details><summary>Как узнать, где сейчас моя машина?</summary><p>Напишите Дмитрию модель и номер договора. Он уточнит этап доставки и ожидаемый срок прибытия.</p><a class="back" href="https://t.me/MsCar2?text=Здравствуйте!%20Хочу%20уточнить%20статус%20доставки.%20Модель%20и%20номер%20договора%3A%20">Запросить статус в Telegram ↗</a></details></section></main>
 <footer id="contacts"><div class="row"><div><a class="brand" href="#top"><i></i>MsCar</a><p>Подбор и доставка автомобилей</p></div>
-<div><h3>Офис в Видном</h3><p>Московская область, г. Видное<br>ул. Старо-Нагорная, д. 9</p><a class="back" href="https://yandex.ru/maps/?text=Видное%20Старо-Нагорная%209">На карте ↗</a></div>
-<div><a href="https://t.me/MsCar2">Дмитрий в Telegram ↗</a><p>MAX · +7 993 908-53-62</p></div>
-<div><a href="https://t.me/MsCar3">Канал Telegram ↗</a><a href="https://max.ru/channel_MsCar">Канал MAX ↗</a><a href="https://www.avito.ru/brands/mscar">Отзывы на Авито ↗</a></div></div>
+<div><h3>Встреча в Видном</h3><p>Уточните адрес и время у Дмитрия.</p><a class="back" href="https://t.me/MsCar2?text=Здравствуйте!%20Где%20и%20когда%20можно%20встретиться%20в%20Видном%3F">Договориться о встрече ↗</a></div>
+<div><a href="https://t.me/MsCar2">Дмитрий в Telegram ↗</a><a href="https://wa.me/79939085362">WhatsApp · +7 993 908-53-62 ↗</a></div>
+<div><a href="https://t.me/MsCar3">Канал Telegram ↗</a><a href="https://max.ru/channel_MsCar">Канал MAX ↗</a><a href="https://www.avito.ru/brands/mscar">MsCar на Авито ↗</a></div></div>
 <div class="row legal"><span>ИП Паршин Дмитрий Викторович · ИНН 773714029639 · ОГРНИП 325774600597876</span><button onclick="showBox('Конфиденциальность','<p>Форма готовит текст запроса в браузере. Сайт не сохраняет его на сервере. При переходе в Telegram текст передаётся мессенджеру в ссылке. Отправку сообщения подтверждаете вы. Не указывайте в форме паспортные и платёжные данные.</p>')">Конфиденциальность</button></div></footer>
 <dialog aria-labelledby="title"><div class="row"><h2 id="title"></h2><button class="close circle" aria-label="Закрыть" onclick="box.close()">×</button></div><div id="content"></div></dialog>
 <script>
@@ -68,12 +73,29 @@ const money=v=>v.toLocaleString('ru-RU')+' ₽',city=c=>c.priceNote.includes('В
 $('#routes').innerHTML=routes.map((r,i)=>`<button class="route" onclick="requestCar(-1,${i})"><span class="code">${r.id.toUpperCase()}</span><span><b>${r.name}</b><small>${r.days}</small></span></button>`).join('')
 const filters=['Все',...new Set(cars.map(c=>c.country))]
 $('.filters').innerHTML=filters.map((v,i)=>`<button onclick="render(${i})">${v}</button>`).join('')
-function render(k=0){
+let country=0
+function resetCars(){$('#find').value='';$('#budget').value='0';render(0)}
+function render(k=country){
+country=k
+const norm=s=>s.toLowerCase().replace(/[^a-zа-я0-9]/g,''),q=norm($('#find').value),limit=Number($('#budget').value)
 document.querySelectorAll('.filters button').forEach((b,i)=>{b.classList.toggle('active',k===i);b.setAttribute('aria-pressed',k===i)})
-$('.grid').innerHTML=cars.map((c,i)=>k&&c.country!==filters[k]?'':`<button class="card" onclick="detail(${i})"><div class="pic"><img src="${c.photos[0]}" alt="${c.title}"><span class="tag">${c.country}</span></div><div class="info"><strong>${c.title}</strong><small>${[c.year,c.id==='a06'?'максимальная комплектация':c.mileage,c.gearbox].filter(Boolean).join(' · ')}</small><div class="row"><div><strong>${money(c.price)}</strong><small>Под ключ до ${city(c)}</small></div><span class="circle arr">↗</span></div></div></button>`).join('')}
+$('.grid').innerHTML=cars.map((c,i)=>(k&&c.country!==filters[k])||!norm(c.title).includes(q)||(limit&&c.price>limit)?'':`<button class="card" onclick="detail(${i})"><div class="pic"><span class="shots">${c.photos.length} фото</span><img src="${c.photos[0]}" alt="${c.title}"><span class="tag">${c.country}</span></div><div class="info"><strong>${c.title}</strong><small>${[c.year,c.id==='a06'?'максимальная комплектация':c.mileage,c.gearbox].filter(Boolean).join(' · ')}</small><div class="row"><div><strong>${money(c.price)}</strong><small>Под ключ до ${city(c)}</small></div><span class="circle arr">↗</span></div><span class="included">Авто, таможня и доставка</span></div></button>`).join('');const n=$('.grid').children.length;$('#count').textContent=n+' из '+cars.length;$('#empty').hidden=!!n}
 render()
-function detail(i){const c=cars[i];showBox(c.title,`<img class="photo" alt="${c.title}" src="${c.photos[0]}"><div>${c.photos.map((src,j)=>`<button class="thumb" aria-pressed="${!j}" onclick="document.querySelectorAll('.thumb').forEach(b=>b.setAttribute('aria-pressed',b===this));$('.photo').src=this.firstChild.src"><img alt="Фото ${j+1}" src="${src}"></button>`).join('')}</div>
-<h3>${money(c.price)} до ${city(c)}</h3><p class="muted">${c.country} · ${c.delivery}</p><p class="note">${[c.year,c.mileage,c.engine,c.gearbox,c.drive&&(c.drive==='4WD'?'полный привод':c.drive+' привод'),c.seats&&'5 мест',c.id==='a06'?'максимальная комплектация':''].filter(Boolean).join(' · ')}</p><button class="btn" onclick="requestCar(${i})">Получить расчёт ↗</button>`)}
+function detail(i){const c=cars[i];showBox(c.title,`<img class="photo" alt="${c.title}" src="${c.photos[0]}"><div>${c.photos.map((src,j)=>`<button class="thumb" aria-pressed="${!j}" onclick="slide(${j})"><img alt="Фото ${j+1}" src="${src}"></button>`).join('')}</div>
+<h3>${money(c.price)} до ${city(c)}</h3>
+<details class="cost"><summary>Что входит в цену</summary><div><p>Покупка автомобиля <b>Включено</b></p><p>Таможенное оформление <b>Включено</b></p><p>Доставка до ${city(c)} <b>Включено</b></p><p>Дальше по России <b>Отдельно</b></p></div></details><p class="muted">${c.country} · ${c.delivery}</p><p class="note">${[c.year,c.mileage,c.engine,c.gearbox,c.drive&&(c.drive==='4WD'?'полный привод':c.drive+' привод'),c.seats&&'5 мест',c.id==='a06'?'максимальная комплектация':''].filter(Boolean).join(' · ')}</p><button class="btn" onclick="requestCar(${i})">Уточнить цену в моём городе ↗</button>`)
+let x,y
+$('.photo').ontouchstart=e=>{x=e.touches[0].clientX;y=e.touches[0].clientY}
+$('.photo').ontouchend=e=>{const d=e.changedTouches[0].clientX-x;if(Math.abs(d)>40&&Math.abs(d)>Math.abs(e.changedTouches[0].clientY-y))slide(null,Math.sign(-d))}
+}
+function slide(j,d=0){
+const thumbs=[...document.querySelectorAll('.thumb')],old=thumbs.findIndex(b=>b.getAttribute('aria-pressed')==='true')
+if(j===null)j=(old+d+thumbs.length)%thumbs.length
+if(j===old)return
+thumbs.forEach((b,k)=>b.setAttribute('aria-pressed',j===k))
+const img=$('.photo');img.src=thumbs[j].firstChild.src
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){img.getAnimations().forEach(a=>a.cancel());img.animate([{opacity:.55,transform:'translateX('+((d||Math.sign(j-old))*8)+'px)'},{opacity:1,transform:'none'}],{duration:180,easing:'ease-out'})}}
+box.onkeydown=e=>{if($('.photo')&&['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();slide(null,e.key==='ArrowRight'?1:-1)}}
 function requestCar(i=-1,r=-1){
 showBox('Расчёт стоимости',`<form><label>Автомобиль<select id="model"><option value="-1">Другая модель</option>${cars.map((c,j)=>`<option value="${j}">${c.title} · ${c.year}</option>`).join('')}</select></label>
 <label id="custom">Что ищете?<input maxlength="120" placeholder="Например, кроссовер до 3 млн ₽"></label>
@@ -83,10 +105,9 @@ showBox('Расчёт стоимости',`<form><label>Автомобиль<sel
 const model=$('#model'),from=$('#from'),town=$('#town'),custom=$('#custom input')
 model.value=i;from.selectedIndex=r+1
 function update(){const c=cars[model.value];$('#custom').hidden=!!c;custom.required=!c;from.disabled=!!c;if(c)from.value=c.country;const route=routes.find(v=>v.name===from.value)
-$('#estimate').textContent=(c?'Ориентир до '+city(c)+' — '+money(c.price)+'. ':'')+(route?'Срок около '+route.days+'. ':'')+'Итоговую цену уточнит Дмитрий.'}
+$('#estimate').textContent=(c?'Ориентир до '+city(c)+' · '+money(c.price)+'. ':'')+(route?'Ориентировочный срок: '+route.days+'. ':'')+'Итоговую цену уточнит Дмитрий.'}
 model.onchange=update;from.onchange=update;update()
 $('form').onsubmit=e=>{e.preventDefault();const c=cars[model.value];if(!c&&!custom.value.trim()){custom.value='';custom.reportValidity();return}
-const query='Здравствуйте! Прошу рассчитать стоимость под ключ.\nАвтомобиль: '+(c?c.title+' · '+c.year:custom.value.trim())+'\nОткуда: '+from.value+'\nГород доставки: '+town.value.trim()+(c?'\nОриентир на сайте до '+city(c)+' — '+money(c.price):'')
+const query='Здравствуйте! Прошу рассчитать стоимость под ключ.\nАвтомобиль: '+(c?c.title+' · '+c.year:custom.value.trim())+'\nОткуда: '+from.value+'\nГород доставки: '+town.value.trim()+(c?'\nОриентир на сайте до '+city(c)+' · '+money(c.price):'')
 const form=$('form');form.hidden=true;$('#title').textContent='Проверьте запрос';const preview=document.createElement('div');content.append(preview);preview.innerHTML='<div id="summary"></div><p class="muted">Откроется чат с Дмитрием. Нажмите «Отправить» в Telegram.</p><a id="send" class="btn" target="_blank" rel="noopener">Открыть Telegram ↗</a><button class="back">Изменить запрос</button>';$('#summary').textContent=query;$('#send').href='https://t.me/MsCar2?text='+encodeURIComponent(query);preview.querySelector('button').onclick=()=>{preview.remove();form.hidden=false;$('#title').textContent='Расчёт стоимости'};$('#send').focus()}}
 </script></body></html>
-
